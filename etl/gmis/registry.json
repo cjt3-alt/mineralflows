@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "classification": "H6",
+  "classification_name": "HS 2022",
+  "valid_from": 2022,
+  "valid_to": null,
+  "source_url": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition/hs-nomenclature-2022-edition.aspx",
+  "materials": [
+    {"id": "gold", "name": "Gold", "kind": "element", "scope_note": "Starter trade codes cover non-monetary gold forms only."},
+    {"id": "silver", "name": "Silver", "kind": "element", "scope_note": "Unwrought and semi-manufactured forms are separate."},
+    {"id": "steel", "name": "Steel", "kind": "material_family", "scope_note": "Starter HS headings also cover iron; these are not a pure-steel total."},
+    {"id": "copper", "name": "Copper", "kind": "element", "scope_note": "Ore material mass and refined cathode net weight are distinct stages."},
+    {"id": "brass", "name": "Brass", "kind": "alloy", "scope_note": "Copper-zinc base alloy; never add to refined copper totals."},
+    {"id": "titanium", "name": "Titanium", "kind": "element", "scope_note": "Unwrought titanium code also includes powders."},
+    {"id": "aluminum", "name": "Aluminum", "kind": "element", "scope_note": "WCO source spelling is aluminium; alloyed and non-alloyed forms stay separate."}
+  ],
+  "entries": [
+    {"metal": "gold", "hs_code": "710812", "stage": "unwrought_metal", "description": "Non-monetary gold, other unwrought forms", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "71", "status": "hs2022_verified"},
+    {"metal": "gold", "hs_code": "710813", "stage": "semi_finished", "description": "Non-monetary gold, other semi-manufactured forms", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "71", "status": "hs2022_verified"},
+    {"metal": "silver", "hs_code": "710691", "stage": "unwrought_metal", "description": "Silver, unwrought, other than powder", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "71", "status": "hs2022_verified"},
+    {"metal": "silver", "hs_code": "710692", "stage": "semi_finished", "description": "Silver, semi-manufactured", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "71", "status": "hs2022_verified"},
+    {"metal": "steel", "hs_code": "720610", "stage": "primary_metal", "description": "Iron and non-alloy steel, ingots", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "72", "status": "hs2022_verified"},
+    {"metal": "steel", "hs_code": "720711", "stage": "semi_finished", "description": "Semi-finished iron or non-alloy steel, rectangular width less than twice thickness, carbon below 0.25%", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "72", "status": "hs2022_verified"},
+    {"metal": "copper", "hs_code": "260300", "stage": "ore_and_concentrate", "description": "Copper ores and concentrates", "quantity_basis": "reported_net_weight_of_ore", "metal_content_factor": null, "chapter": "26", "status": "hs2022_verified"},
+    {"metal": "copper", "hs_code": "740311", "stage": "refined_metal", "description": "Refined copper cathodes and sections of cathodes", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "74", "status": "hs2022_verified"},
+    {"metal": "brass", "hs_code": "740321", "stage": "unwrought_alloy", "description": "Copper-zinc base alloys (brass), unwrought", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "74", "status": "hs2022_verified"},
+    {"metal": "brass", "hs_code": "740721", "stage": "semi_finished", "description": "Copper-zinc base alloy bars, rods and profiles", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "74", "status": "hs2022_verified"},
+    {"metal": "titanium", "hs_code": "810820", "stage": "unwrought_metal", "description": "Unwrought titanium; powders", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "81", "status": "hs2022_verified"},
+    {"metal": "titanium", "hs_code": "810890", "stage": "other_articles", "description": "Titanium and articles thereof, other", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "81", "status": "hs2022_verified"},
+    {"metal": "aluminum", "hs_code": "760110", "stage": "unwrought_metal", "description": "Unwrought aluminium, not alloyed", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "76", "status": "hs2022_verified"},
+    {"metal": "aluminum", "hs_code": "760120", "stage": "unwrought_alloy", "description": "Unwrought aluminium alloys", "quantity_basis": "reported_net_weight", "metal_content_factor": null, "chapter": "76", "status": "hs2022_verified"}
+  ]
+}

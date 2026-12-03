@@ -1,0 +1,1085 @@
+{
+  "schema_version": 1,
+  "source": "Thailand Ministry of Commerce Trade Report",
+  "source_url": "https://tradereport.moc.go.th/",
+  "license_catalog_import_url": "https://gdcatalog.go.th/en/dataset/gdpublish-dataset_31_071",
+  "license_catalog_export_url": "https://gdcatalog.go.th/en/dataset/gdpublish-dataset_31_061",
+  "retrieved_at": "2026-12-03",
+  "period": "2026-10",
+  "value_unit": "USD",
+  "ytd_definition": "January through 2026-10",
+  "coverage_note": "Only the listed HS 2022 starter categories; sums of all partner rows returned with limit=0, not whole-material totals.",
+  "records_sha256": "2ece7cc42cca9e6ae53e7b8a9319a9182ef1a1070fa0efd680cd1959ec9ed0bd",
+  "records": [
+    {
+      "material": "aluminum",
+      "hs_code": "760110",
+      "stage": "unwrought_metal",
+      "direction": "export",
+      "partner_count": 8,
+      "value_usd": 136920.0,
+      "ytd_value_usd": 10354256.78,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 136920.0,
+          "ytd_value_usd": 7116502.61
+        },
+        {
+          "country_code": "CA",
+          "country_name": "CANADA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 297766.54
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 0.0,
+          "ytd_value_usd": 1958230.18
+        },
+        {
+          "country_code": "MM",
+          "country_name": "MYANMAR",
+          "value_usd": 0.0,
+          "ytd_value_usd": 22.15
+        },
+        {
+          "country_code": "MY",
+          "country_name": "MALAYSIA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 319997.58
+        }
+      ]
+    },
+    {
+      "material": "aluminum",
+      "hs_code": "760110",
+      "stage": "unwrought_metal",
+      "direction": "import",
+      "partner_count": 30,
+      "value_usd": 172282762.26,
+      "ytd_value_usd": 1276954522.3,
+      "top_partners": [
+        {
+          "country_code": "ID",
+          "country_name": "INDONESIA",
+          "value_usd": 64821115.4,
+          "ytd_value_usd": 153164693.49
+        },
+        {
+          "country_code": "AU",
+          "country_name": "AUSTRALIA",
+          "value_usd": 55668571.15,
+          "ytd_value_usd": 560570196.56
+        },
+        {
+          "country_code": "IN",
+          "country_name": "INDIA",
+          "value_usd": 14889909.08,
+          "ytd_value_usd": 159201977.88
+        },
+        {
+          "country_code": "RU",
+          "country_name": "RUSSIAN FEDERATION",
+          "value_usd": 14068391.87,
+          "ytd_value_usd": 76027499.05
+        },
+        {
+          "country_code": "ZA",
+          "country_name": "SOUTH AFRICA",
+          "value_usd": 10907363.62,
+          "ytd_value_usd": 165504866.36
+        }
+      ]
+    },
+    {
+      "material": "aluminum",
+      "hs_code": "760120",
+      "stage": "unwrought_alloy",
+      "direction": "export",
+      "partner_count": 20,
+      "value_usd": 70188916.72,
+      "ytd_value_usd": 569285386.01,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 42862615.36,
+          "ytd_value_usd": 286307027.02
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 12337898.86,
+          "ytd_value_usd": 136488252.52
+        },
+        {
+          "country_code": "VN",
+          "country_name": "VIETNAM",
+          "value_usd": 6701405.99,
+          "ytd_value_usd": 44439563.51
+        },
+        {
+          "country_code": "KR",
+          "country_name": "S. KOREA",
+          "value_usd": 2693483.2,
+          "ytd_value_usd": 30863493.4
+        },
+        {
+          "country_code": "ID",
+          "country_name": "INDONESIA",
+          "value_usd": 1813195.12,
+          "ytd_value_usd": 13386163.14
+        }
+      ]
+    },
+    {
+      "material": "aluminum",
+      "hs_code": "760120",
+      "stage": "unwrought_alloy",
+      "direction": "import",
+      "partner_count": 49,
+      "value_usd": 86925618.88,
+      "ytd_value_usd": 885064616.52,
+      "top_partners": [
+        {
+          "country_code": "MY",
+          "country_name": "MALAYSIA",
+          "value_usd": 22746343.66,
+          "ytd_value_usd": 162892649.95
+        },
+        {
+          "country_code": "IN",
+          "country_name": "INDIA",
+          "value_usd": 20912329.36,
+          "ytd_value_usd": 105151335.94
+        },
+        {
+          "country_code": "RU",
+          "country_name": "RUSSIAN FEDERATION",
+          "value_usd": 13612784.34,
+          "ytd_value_usd": 91771002.61
+        },
+        {
+          "country_code": "AE",
+          "country_name": "UNITED ARAB EMIRATES",
+          "value_usd": 11513687.75,
+          "ytd_value_usd": 132302545.82
+        },
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 6935665.41,
+          "ytd_value_usd": 77231989.6
+        }
+      ]
+    },
+    {
+      "material": "brass",
+      "hs_code": "740321",
+      "stage": "unwrought_alloy",
+      "direction": "export",
+      "partner_count": 24,
+      "value_usd": 14354885.0,
+      "ytd_value_usd": 104558618.33,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 14174982.59,
+          "ytd_value_usd": 101954700.71
+        },
+        {
+          "country_code": "ID",
+          "country_name": "INDONESIA",
+          "value_usd": 139455.1,
+          "ytd_value_usd": 387216.22
+        },
+        {
+          "country_code": "SG",
+          "country_name": "SINGAPORE",
+          "value_usd": 26880.08,
+          "ytd_value_usd": 253103.39
+        },
+        {
+          "country_code": "VN",
+          "country_name": "VIETNAM",
+          "value_usd": 4904.96,
+          "ytd_value_usd": 144714.66
+        },
+        {
+          "country_code": "HK",
+          "country_name": "HONG KONG",
+          "value_usd": 4857.41,
+          "ytd_value_usd": 25796.63
+        }
+      ]
+    },
+    {
+      "material": "brass",
+      "hs_code": "740321",
+      "stage": "unwrought_alloy",
+      "direction": "import",
+      "partner_count": 24,
+      "value_usd": 695228.52,
+      "ytd_value_usd": 6241921.77,
+      "top_partners": [
+        {
+          "country_code": "KR",
+          "country_name": "S. KOREA",
+          "value_usd": 314777.37,
+          "ytd_value_usd": 2497936.57
+        },
+        {
+          "country_code": "IT",
+          "country_name": "ITALY",
+          "value_usd": 138685.7,
+          "ytd_value_usd": 707521.59
+        },
+        {
+          "country_code": "IN",
+          "country_name": "INDIA",
+          "value_usd": 133270.87,
+          "ytd_value_usd": 774592.31
+        },
+        {
+          "country_code": "NL",
+          "country_name": "NETHERLANDS",
+          "value_usd": 55500.01,
+          "ytd_value_usd": 84165.73
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 25559.74,
+          "ytd_value_usd": 263966.78
+        }
+      ]
+    },
+    {
+      "material": "brass",
+      "hs_code": "740721",
+      "stage": "semi_finished",
+      "direction": "export",
+      "partner_count": 15,
+      "value_usd": 3534736.9,
+      "ytd_value_usd": 25738461.5,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 1635154.31,
+          "ytd_value_usd": 19481338.9
+        },
+        {
+          "country_code": "VN",
+          "country_name": "VIETNAM",
+          "value_usd": 1077159.83,
+          "ytd_value_usd": 1318339.83
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 601941.26,
+          "ytd_value_usd": 3593520.16
+        },
+        {
+          "country_code": "TW",
+          "country_name": "TAIWAN",
+          "value_usd": 189427.39,
+          "ytd_value_usd": 577473.01
+        },
+        {
+          "country_code": "MY",
+          "country_name": "MALAYSIA",
+          "value_usd": 28997.12,
+          "ytd_value_usd": 70120.2
+        }
+      ]
+    },
+    {
+      "material": "brass",
+      "hs_code": "740721",
+      "stage": "semi_finished",
+      "direction": "import",
+      "partner_count": 15,
+      "value_usd": 7415369.66,
+      "ytd_value_usd": 93419019.82,
+      "top_partners": [
+        {
+          "country_code": "KR",
+          "country_name": "S. KOREA",
+          "value_usd": 4727579.3,
+          "ytd_value_usd": 29674504.04
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 1782977.58,
+          "ytd_value_usd": 14959865.43
+        },
+        {
+          "country_code": "DE",
+          "country_name": "GERMANY",
+          "value_usd": 383775.56,
+          "ytd_value_usd": 1111127.89
+        },
+        {
+          "country_code": "TW",
+          "country_name": "TAIWAN",
+          "value_usd": 282348.53,
+          "ytd_value_usd": 4281423.8
+        },
+        {
+          "country_code": "VN",
+          "country_name": "VIETNAM",
+          "value_usd": 89131.05,
+          "ytd_value_usd": 342674.86
+        }
+      ]
+    },
+    {
+      "material": "copper",
+      "hs_code": "260300",
+      "stage": "ore_and_concentrate",
+      "direction": "export",
+      "partner_count": 3,
+      "value_usd": 0.0,
+      "ytd_value_usd": 9874393.4,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 9870466.6
+        },
+        {
+          "country_code": "HK",
+          "country_name": "HONG KONG",
+          "value_usd": 0.0,
+          "ytd_value_usd": 2931.97
+        },
+        {
+          "country_code": "SG",
+          "country_name": "SINGAPORE",
+          "value_usd": 0.0,
+          "ytd_value_usd": 994.83
+        }
+      ]
+    },
+    {
+      "material": "copper",
+      "hs_code": "260300",
+      "stage": "ore_and_concentrate",
+      "direction": "import",
+      "partner_count": 10,
+      "value_usd": 8.08,
+      "ytd_value_usd": 12402005.48,
+      "top_partners": [
+        {
+          "country_code": "KR",
+          "country_name": "S. KOREA",
+          "value_usd": 8.08,
+          "ytd_value_usd": 75.05
+        },
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 476861.68
+        },
+        {
+          "country_code": "DE",
+          "country_name": "GERMANY",
+          "value_usd": 0.0,
+          "ytd_value_usd": 12546.56
+        },
+        {
+          "country_code": "JO",
+          "country_name": "JORDAN",
+          "value_usd": 0.0,
+          "ytd_value_usd": 20.31
+        },
+        {
+          "country_code": "LA",
+          "country_name": "LAO PDR",
+          "value_usd": 0.0,
+          "ytd_value_usd": 11889457.34
+        }
+      ]
+    },
+    {
+      "material": "copper",
+      "hs_code": "740311",
+      "stage": "refined_metal",
+      "direction": "export",
+      "partner_count": 5,
+      "value_usd": 14222604.58,
+      "ytd_value_usd": 179937596.75,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 14222604.58,
+          "ytd_value_usd": 149016679.53
+        },
+        {
+          "country_code": "ID",
+          "country_name": "INDONESIA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 6365451.94
+        },
+        {
+          "country_code": "SG",
+          "country_name": "SINGAPORE",
+          "value_usd": 0.0,
+          "ytd_value_usd": 4935708.44
+        },
+        {
+          "country_code": "TR",
+          "country_name": "TURKIYE",
+          "value_usd": 0.0,
+          "ytd_value_usd": 728559.99
+        },
+        {
+          "country_code": "VN",
+          "country_name": "VIETNAM",
+          "value_usd": 0.0,
+          "ytd_value_usd": 18891196.85
+        }
+      ]
+    },
+    {
+      "material": "copper",
+      "hs_code": "740311",
+      "stage": "refined_metal",
+      "direction": "import",
+      "partner_count": 21,
+      "value_usd": 398857290.73,
+      "ytd_value_usd": 3898858246.53,
+      "top_partners": [
+        {
+          "country_code": "ID",
+          "country_name": "INDONESIA",
+          "value_usd": 135139550.91,
+          "ytd_value_usd": 843916816.03
+        },
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 104464791.34,
+          "ytd_value_usd": 1142536940.96
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 64319448.53,
+          "ytd_value_usd": 763361496.99
+        },
+        {
+          "country_code": "CD",
+          "country_name": "Democratic Republic of the Congo",
+          "value_usd": 60133248.41,
+          "ytd_value_usd": 474970236.0
+        },
+        {
+          "country_code": "ZM",
+          "country_name": "ZAMBIA",
+          "value_usd": 10928550.75,
+          "ytd_value_usd": 52262453.57
+        }
+      ]
+    },
+    {
+      "material": "gold",
+      "hs_code": "710812",
+      "stage": "unwrought_metal",
+      "direction": "export",
+      "partner_count": 21,
+      "value_usd": 669772863.95,
+      "ytd_value_usd": 13447903769.65,
+      "top_partners": [
+        {
+          "country_code": "AU",
+          "country_name": "AUSTRALIA",
+          "value_usd": 154962665.84,
+          "ytd_value_usd": 3579330808.39
+        },
+        {
+          "country_code": "SG",
+          "country_name": "SINGAPORE",
+          "value_usd": 153436812.69,
+          "ytd_value_usd": 2042723378.08
+        },
+        {
+          "country_code": "CH",
+          "country_name": "SWITZERLAND",
+          "value_usd": 139740905.73,
+          "ytd_value_usd": 4043852064.56
+        },
+        {
+          "country_code": "LA",
+          "country_name": "LAO PDR",
+          "value_usd": 136535069.02,
+          "ytd_value_usd": 1052445027.22
+        },
+        {
+          "country_code": "MY",
+          "country_name": "MALAYSIA",
+          "value_usd": 47638464.57,
+          "ytd_value_usd": 72771272.43
+        }
+      ]
+    },
+    {
+      "material": "gold",
+      "hs_code": "710812",
+      "stage": "unwrought_metal",
+      "direction": "import",
+      "partner_count": 36,
+      "value_usd": 2624049347.83,
+      "ytd_value_usd": 25053063848.63,
+      "top_partners": [
+        {
+          "country_code": "AE",
+          "country_name": "UNITED ARAB EMIRATES",
+          "value_usd": 678519246.62,
+          "ytd_value_usd": 7657107672.22
+        },
+        {
+          "country_code": "CH",
+          "country_name": "SWITZERLAND",
+          "value_usd": 462927843.25,
+          "ytd_value_usd": 4875703530.74
+        },
+        {
+          "country_code": "HK",
+          "country_name": "HONG KONG",
+          "value_usd": 379960873.26,
+          "ytd_value_usd": 4458976831.94
+        },
+        {
+          "country_code": "TR",
+          "country_name": "TURKIYE",
+          "value_usd": 370056510.79,
+          "ytd_value_usd": 1217046082.31
+        },
+        {
+          "country_code": "AU",
+          "country_name": "AUSTRALIA",
+          "value_usd": 247329654.58,
+          "ytd_value_usd": 1602636582.88
+        }
+      ]
+    },
+    {
+      "material": "gold",
+      "hs_code": "710813",
+      "stage": "semi_finished",
+      "direction": "export",
+      "partner_count": 17,
+      "value_usd": 176504.41,
+      "ytd_value_usd": 2818335.31,
+      "top_partners": [
+        {
+          "country_code": "HK",
+          "country_name": "HONG KONG",
+          "value_usd": 171212.1,
+          "ytd_value_usd": 1473767.43
+        },
+        {
+          "country_code": "US",
+          "country_name": "U.S.A.",
+          "value_usd": 4843.06,
+          "ytd_value_usd": 17801.98
+        },
+        {
+          "country_code": "DE",
+          "country_name": "GERMANY",
+          "value_usd": 263.73,
+          "ytd_value_usd": 72935.69
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 69.32,
+          "ytd_value_usd": 396411.11
+        },
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 66.2,
+          "ytd_value_usd": 2005.35
+        }
+      ]
+    },
+    {
+      "material": "gold",
+      "hs_code": "710813",
+      "stage": "semi_finished",
+      "direction": "import",
+      "partner_count": 24,
+      "value_usd": 38188631.99,
+      "ytd_value_usd": 395576135.68,
+      "top_partners": [
+        {
+          "country_code": "MY",
+          "country_name": "MALAYSIA",
+          "value_usd": 24724024.05,
+          "ytd_value_usd": 268838258.57
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 6588612.87,
+          "ytd_value_usd": 49922782.61
+        },
+        {
+          "country_code": "KR",
+          "country_name": "S. KOREA",
+          "value_usd": 3590577.4,
+          "ytd_value_usd": 37584053.65
+        },
+        {
+          "country_code": "SG",
+          "country_name": "SINGAPORE",
+          "value_usd": 1800166.12,
+          "ytd_value_usd": 23176706.98
+        },
+        {
+          "country_code": "US",
+          "country_name": "U.S.A.",
+          "value_usd": 668068.64,
+          "ytd_value_usd": 3884296.89
+        }
+      ]
+    },
+    {
+      "material": "silver",
+      "hs_code": "710691",
+      "stage": "unwrought_metal",
+      "direction": "export",
+      "partner_count": 22,
+      "value_usd": 9656146.93,
+      "ytd_value_usd": 166310879.91,
+      "top_partners": [
+        {
+          "country_code": "IN",
+          "country_name": "INDIA",
+          "value_usd": 3593648.32,
+          "ytd_value_usd": 7078088.39
+        },
+        {
+          "country_code": "VN",
+          "country_name": "VIETNAM",
+          "value_usd": 2651139.81,
+          "ytd_value_usd": 20556054.28
+        },
+        {
+          "country_code": "AE",
+          "country_name": "UNITED ARAB EMIRATES",
+          "value_usd": 1547097.59,
+          "ytd_value_usd": 41031535.24
+        },
+        {
+          "country_code": "HK",
+          "country_name": "HONG KONG",
+          "value_usd": 1024341.92,
+          "ytd_value_usd": 68227015.48
+        },
+        {
+          "country_code": "ID",
+          "country_name": "INDONESIA",
+          "value_usd": 451692.04,
+          "ytd_value_usd": 9936961.48
+        }
+      ]
+    },
+    {
+      "material": "silver",
+      "hs_code": "710691",
+      "stage": "unwrought_metal",
+      "direction": "import",
+      "partner_count": 22,
+      "value_usd": 75472091.66,
+      "ytd_value_usd": 1052048242.62,
+      "top_partners": [
+        {
+          "country_code": "IT",
+          "country_name": "ITALY",
+          "value_usd": 19437506.5,
+          "ytd_value_usd": 202084374.85
+        },
+        {
+          "country_code": "US",
+          "country_name": "U.S.A.",
+          "value_usd": 14246485.52,
+          "ytd_value_usd": 60037141.52
+        },
+        {
+          "country_code": "TR",
+          "country_name": "TURKIYE",
+          "value_usd": 12457996.74,
+          "ytd_value_usd": 21952331.01
+        },
+        {
+          "country_code": "ID",
+          "country_name": "INDONESIA",
+          "value_usd": 9251022.99,
+          "ytd_value_usd": 145029094.42
+        },
+        {
+          "country_code": "KR",
+          "country_name": "S. KOREA",
+          "value_usd": 6388876.67,
+          "ytd_value_usd": 143521398.42
+        }
+      ]
+    },
+    {
+      "material": "silver",
+      "hs_code": "710692",
+      "stage": "semi_finished",
+      "direction": "export",
+      "partner_count": 32,
+      "value_usd": 2134462.7,
+      "ytd_value_usd": 66172545.87,
+      "top_partners": [
+        {
+          "country_code": "IN",
+          "country_name": "INDIA",
+          "value_usd": 997466.81,
+          "ytd_value_usd": 29100133.45
+        },
+        {
+          "country_code": "SG",
+          "country_name": "SINGAPORE",
+          "value_usd": 559377.39,
+          "ytd_value_usd": 1491106.54
+        },
+        {
+          "country_code": "DE",
+          "country_name": "GERMANY",
+          "value_usd": 155688.21,
+          "ytd_value_usd": 264995.41
+        },
+        {
+          "country_code": "TW",
+          "country_name": "TAIWAN",
+          "value_usd": 102848.17,
+          "ytd_value_usd": 713220.72
+        },
+        {
+          "country_code": "HK",
+          "country_name": "HONG KONG",
+          "value_usd": 102453.94,
+          "ytd_value_usd": 15297850.26
+        }
+      ]
+    },
+    {
+      "material": "silver",
+      "hs_code": "710692",
+      "stage": "semi_finished",
+      "direction": "import",
+      "partner_count": 30,
+      "value_usd": 10010959.74,
+      "ytd_value_usd": 103096092.21,
+      "top_partners": [
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 7652324.9,
+          "ytd_value_usd": 47667668.82
+        },
+        {
+          "country_code": "KR",
+          "country_name": "S. KOREA",
+          "value_usd": 786512.64,
+          "ytd_value_usd": 6407804.48
+        },
+        {
+          "country_code": "DE",
+          "country_name": "GERMANY",
+          "value_usd": 530055.54,
+          "ytd_value_usd": 5663338.44
+        },
+        {
+          "country_code": "TW",
+          "country_name": "TAIWAN",
+          "value_usd": 372290.12,
+          "ytd_value_usd": 2991919.68
+        },
+        {
+          "country_code": "MY",
+          "country_name": "MALAYSIA",
+          "value_usd": 216064.42,
+          "ytd_value_usd": 2337734.28
+        }
+      ]
+    },
+    {
+      "material": "steel",
+      "hs_code": "720610",
+      "stage": "primary_metal",
+      "direction": "export",
+      "partner_count": 1,
+      "value_usd": 0.0,
+      "ytd_value_usd": 37.6,
+      "top_partners": [
+        {
+          "country_code": "LA",
+          "country_name": "LAO PDR",
+          "value_usd": 0.0,
+          "ytd_value_usd": 37.6
+        }
+      ]
+    },
+    {
+      "material": "steel",
+      "hs_code": "720610",
+      "stage": "primary_metal",
+      "direction": "import",
+      "partner_count": 4,
+      "value_usd": 2847.27,
+      "ytd_value_usd": 11986.23,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 2359.66,
+          "ytd_value_usd": 11074.64
+        },
+        {
+          "country_code": "VN",
+          "country_name": "VIETNAM",
+          "value_usd": 487.61,
+          "ytd_value_usd": 798.69
+        },
+        {
+          "country_code": "IT",
+          "country_name": "ITALY",
+          "value_usd": 0.0,
+          "ytd_value_usd": 10.56
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 0.0,
+          "ytd_value_usd": 102.34
+        }
+      ]
+    },
+    {
+      "material": "steel",
+      "hs_code": "720711",
+      "stage": "semi_finished",
+      "direction": "export",
+      "partner_count": 1,
+      "value_usd": 0.0,
+      "ytd_value_usd": 3421.98,
+      "top_partners": [
+        {
+          "country_code": "MM",
+          "country_name": "MYANMAR",
+          "value_usd": 0.0,
+          "ytd_value_usd": 3421.98
+        }
+      ]
+    },
+    {
+      "material": "steel",
+      "hs_code": "720711",
+      "stage": "semi_finished",
+      "direction": "import",
+      "partner_count": 4,
+      "value_usd": 11478049.14,
+      "ytd_value_usd": 313552652.72,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 11478049.14,
+          "ytd_value_usd": 292226041.84
+        },
+        {
+          "country_code": "IE",
+          "country_name": "IRELAND",
+          "value_usd": 0.0,
+          "ytd_value_usd": 151.51
+        },
+        {
+          "country_code": "KR",
+          "country_name": "S. KOREA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 11956600.12
+        },
+        {
+          "country_code": "OM",
+          "country_name": "OMAN",
+          "value_usd": 0.0,
+          "ytd_value_usd": 9369859.25
+        }
+      ]
+    },
+    {
+      "material": "titanium",
+      "hs_code": "810820",
+      "stage": "unwrought_metal",
+      "direction": "export",
+      "partner_count": 4,
+      "value_usd": 228.63,
+      "ytd_value_usd": 338372.85,
+      "top_partners": [
+        {
+          "country_code": "HK",
+          "country_name": "HONG KONG",
+          "value_usd": 228.63,
+          "ytd_value_usd": 2454.25
+        },
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 269824.57
+        },
+        {
+          "country_code": "KH",
+          "country_name": "CAMBODIA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 60094.04
+        },
+        {
+          "country_code": "US",
+          "country_name": "U.S.A.",
+          "value_usd": 0.0,
+          "ytd_value_usd": 5999.99
+        }
+      ]
+    },
+    {
+      "material": "titanium",
+      "hs_code": "810820",
+      "stage": "unwrought_metal",
+      "direction": "import",
+      "partner_count": 11,
+      "value_usd": 271502.07,
+      "ytd_value_usd": 1236440.51,
+      "top_partners": [
+        {
+          "country_code": "EE",
+          "country_name": "ESTONIA",
+          "value_usd": 148218.19,
+          "ytd_value_usd": 542933.68
+        },
+        {
+          "country_code": "JP",
+          "country_name": "JAPAN",
+          "value_usd": 99890.08,
+          "ytd_value_usd": 518715.58
+        },
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 22354.63,
+          "ytd_value_usd": 80824.16
+        },
+        {
+          "country_code": "HK",
+          "country_name": "HONG KONG",
+          "value_usd": 1039.17,
+          "ytd_value_usd": 9595.21
+        },
+        {
+          "country_code": "AU",
+          "country_name": "AUSTRALIA",
+          "value_usd": 0.0,
+          "ytd_value_usd": 18.89
+        }
+      ]
+    },
+    {
+      "material": "titanium",
+      "hs_code": "810890",
+      "stage": "other_articles",
+      "direction": "export",
+      "partner_count": 25,
+      "value_usd": 603225.12,
+      "ytd_value_usd": 4719495.44,
+      "top_partners": [
+        {
+          "country_code": "ID",
+          "country_name": "INDONESIA",
+          "value_usd": 355000.0,
+          "ytd_value_usd": 593310.47
+        },
+        {
+          "country_code": "CH",
+          "country_name": "SWITZERLAND",
+          "value_usd": 87051.26,
+          "ytd_value_usd": 321128.56
+        },
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 48742.5,
+          "ytd_value_usd": 167005.14
+        },
+        {
+          "country_code": "LA",
+          "country_name": "LAO PDR",
+          "value_usd": 43153.6,
+          "ytd_value_usd": 58286.57
+        },
+        {
+          "country_code": "VN",
+          "country_name": "VIETNAM",
+          "value_usd": 28394.01,
+          "ytd_value_usd": 44520.03
+        }
+      ]
+    },
+    {
+      "material": "titanium",
+      "hs_code": "810890",
+      "stage": "other_articles",
+      "direction": "import",
+      "partner_count": 40,
+      "value_usd": 3376908.22,
+      "ytd_value_usd": 28633497.01,
+      "top_partners": [
+        {
+          "country_code": "CN",
+          "country_name": "CHINA",
+          "value_usd": 2318193.39,
+          "ytd_value_usd": 14928745.42
+        },
+        {
+          "country_code": "FR",
+          "country_name": "FRANCE",
+          "value_usd": 257882.34,
+          "ytd_value_usd": 1863964.42
+        },
+        {
+          "country_code": "US",
+          "country_name": "U.S.A.",
+          "value_usd": 218856.21,
+          "ytd_value_usd": 3675780.3
+        },
+        {
+          "country_code": "MY",
+          "country_name": "MALAYSIA",
+          "value_usd": 140692.4,
+          "ytd_value_usd": 199324.49
+        },
+        {
+          "country_code": "GB",
+          "country_name": "UNITED KINGDOM",
+          "value_usd": 138331.42,
+          "ytd_value_usd": 2391080.36
+        }
+      ]
+    }
+  ]
+}

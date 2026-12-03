@@ -30,6 +30,8 @@ Thumbs.db
 # Local env
 .env
 .env.local
+etl/gmis/data/
+pnpm-lock.yaml
 
 # The brief this repo was built from. Local reference, not published.
 PROMPT.md

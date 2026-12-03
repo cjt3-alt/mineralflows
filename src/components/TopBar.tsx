@@ -12,6 +12,8 @@ import type { Mineral } from '../data/schema.ts'
  */
 
 export interface TopBarProps {
+  workspace: 'map' | 'materials'
+  onChangeWorkspace: (workspace: 'map' | 'materials') => void
   minerals: Mineral[]
   /** Empty means every mineral is showing. */
   selectedMineralIds: string[]
@@ -28,13 +30,15 @@ function Mark() {
   return (
     <svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" className="shrink-0">
       <line x1="7" y1="8" x2="19" y2="8" stroke="var(--mf-line-strong)" strokeWidth="1.5" />
-      <circle cx="4.5" cy="8" r="3.5" fill="none" stroke="var(--mf-ore)" strokeWidth="1.75" />
-      <circle cx="21.5" cy="8" r="5" fill="var(--mf-copper)" />
+      <circle cx="4.5" cy="8" r="3.5" fill="none" stroke="var(--mf-text-dim)" strokeWidth="1.75" />
+      <circle cx="21.5" cy="8" r="5" fill="var(--mf-accent)" />
     </svg>
   )
 }
 
 export function TopBar({
+  workspace,
+  onChangeWorkspace,
   minerals,
   selectedMineralIds,
   onToggleMineral,
@@ -61,11 +65,29 @@ export function TopBar({
             fontWeight: 600,
           }}
         >
-          MineralFlows
+          GMIS
         </h1>
       </div>
 
-      {!compact && single && (
+      <nav aria-label="Main navigation" className="flex h-full items-stretch gap-1">
+        {(['map', 'materials'] as const).map((item) => (
+          <button
+            key={item}
+            type="button"
+            aria-current={workspace === item ? 'page' : undefined}
+            onClick={() => onChangeWorkspace(item)}
+            className={`border-b-2 px-2 text-xs transition-colors sm:px-3 sm:text-sm ${
+              workspace === item
+                ? 'border-accent text-ink'
+                : 'border-transparent text-muted hover:text-ink'
+            }`}
+          >
+            {item === 'map' ? 'Map' : 'Thailand trade'}
+          </button>
+        ))}
+      </nav>
+
+      {workspace === 'map' && !compact && single && (
         <p className="hud-label hidden items-center gap-2 whitespace-nowrap text-muted lg:flex">
           <span
             aria-hidden="true"
@@ -78,7 +100,7 @@ export function TopBar({
         </p>
       )}
 
-      {minerals.length > 1 && (
+      {workspace === 'map' && minerals.length > 1 && (
         <div className="flex min-w-0 flex-wrap items-center gap-1.5" role="group" aria-label="Minerals">
           {minerals.map((mineral) => {
             const pressed = !showingAll && selectedMineralIds.includes(mineral.id)
@@ -112,7 +134,7 @@ export function TopBar({
         onClick={onOpenAbout}
         className="hud-label ml-auto whitespace-nowrap border border-line-strong px-2.5 py-1.5 text-dim transition-colors hover:border-ink hover:text-ink sm:px-3"
       >
-        {compact ? 'Method' : 'Sources & method'}
+        {compact ? 'Method' : workspace === 'materials' ? 'Map sources' : 'Sources & method'}
       </button>
     </header>
   )

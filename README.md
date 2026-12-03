@@ -1,5 +1,44 @@
 # MineralFlows
 
+> **GMIS development branch:** `feat/gmis-copper-integration` adds local UN
+> Comtrade ingestion for [seven requested materials](MATERIAL_SCOPE.md) under
+> `etl/gmis/`. The existing public map and
+> committed datasets remain the MineralFlows baseline. See [DEPLOYMENT.md](DEPLOYMENT.md)
+> and [CODEX_HANDOFF.md](CODEX_HANDOFF.md) for a clean-PC rebuild and hand-off;
+> read [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) before
+> treating the prototype as worldwide coverage.
+
+The GUI now has **Map** and **Thailand trade** workspaces. Thailand trade lists
+the seven requested materials and their HS 2022 starter categories. It shows
+Thailand Ministry of Commerce monthly import and export values for each code,
+plus year-to-date values, with each product form kept separate. The browser
+checks the Ministry API on load, hourly, and on **Refresh now**; if the API is
+unavailable it labels and displays the saved snapshot. It also shows the World
+Bank's dated monthly price series for gold, silver, aluminium, and copper. A
+scheduled GitHub Action checks the official workbook and Thailand trade API
+daily and opens a PR when either saved dataset changes. The app does not
+display local Comtrade sample records. A selection can be shared as
+`?workspace=materials&material=gold`; copper links back to the existing map.
+
+The price feed is `public/data/gmis_prices.json` and Thailand's trade snapshot is
+`public/data/gmis_thailand.json`. Rebuild them on another PC with
+`python etl/gmis/refresh_prices.py` and `python etl/gmis/refresh_thailand.py`
+after installing `etl/requirements.txt`. The trade source is the [Thailand
+Ministry of Commerce import API](https://tradereport.moc.go.th/opendata/importharmonizecountries)
+and [export API](https://tradereport.moc.go.th/opendata/exportharmonizecountries),
+which the government catalog lists under Creative Commons Attribution. The
+snapshot records the period, source, retrieval date, code, direction, partner
+count, and USD values. The price feed
+records the workbook URL, SHA-256, retrieval date, period, and original units.
+The browser gets the latest published monthly trade data directly from the
+source. The daily Action keeps a fallback snapshot in GitHub; it does not
+provide intraday trade transactions or prices. Merging its reviewed PR triggers
+the existing Pages deployment.
+Thailand's trade observations cover the two configured starter codes for each
+material; they are not full-material import or export totals. The separate map
+still has published Thailand routes only for copper. Steel's public monthly
+production source and titanium's annual USGS source are linked in the GUI.
+
 A static, client-only web app that visualises critical mineral supply chains on an interactive map:
 where minerals are mined, processed, and refined, and how they move between countries. Flow lines
 are sized by market value, and every value derived from volume × price is labelled as an estimate
@@ -37,8 +76,10 @@ changes.
 
 Live at <https://cjt3-alt.github.io/mineralflows/>.
 
-There is no backend. The browser reads six flat files from the same origin and nothing else. No
-database, no server rendering, no runtime API calls.
+There is no application backend. The map reads its baseline flat files from the
+same origin; the Thailand workspace also calls the Ministry of Commerce API
+directly from the browser, with a checked-in fallback snapshot. There is no
+database or server rendering in the web app.
 
 ## What is here
 

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { ExplorerView } from './ExplorerView.tsx'
+import { MaterialWorkspace, type MapCoverage } from './MaterialWorkspace.tsx'
+import materialRegistry from '../../etl/gmis/registry.json'
 import type { Lens } from '../map/ExploreMap.tsx'
 import { buildChokepointSeries } from '../data/chokepoint.ts'
 import { TopBar } from './TopBar.tsx'
@@ -38,6 +40,7 @@ type LoadState =
   { status: 'loading' } | { status: 'ready'; dataset: Dataset } | { status: 'error'; error: Error }
 
 type PickedSelection = { kind: 'facility'; point: PointDatum } | { kind: 'flow'; arc: ArcDatum }
+const MAP_TITLE = document.title
 
 function useMediaQuery(query: string): boolean {
   const subscribe = useCallback(
@@ -58,6 +61,13 @@ function toggle<T>(list: T[], value: T): T[] {
 
 export function AppShell() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
+  const [workspace, setWorkspace] = useState<'map' | 'materials'>(() =>
+    new URLSearchParams(window.location.search).get('workspace') === 'materials' ? 'materials' : 'map',
+  )
+  const [selectedMaterialId, setSelectedMaterialId] = useState(() => {
+    const requested = new URLSearchParams(window.location.search).get('material')
+    return materialRegistry.materials.some((material) => material.id === requested) ? requested! : 'copper'
+  })
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS)
   const [selection, setSelection] = useState<PickedSelection | null>(null)
   const [aboutOpen, setAboutOpen] = useState(false)
@@ -70,10 +80,15 @@ export function AppShell() {
   // The guided opening plays on a fresh arrival, not when someone shares a link to a particular view.
   const [playIntro] = useState(() => {
     const q = new URLSearchParams(window.location.search)
-    return !q.has('lens') && !q.has('country') && !q.has('stage') && !q.has('view') && q.get('intro') !== '0'
+    return !q.has('workspace') && !q.has('lens') && !q.has('country') && !q.has('stage') && !q.has('view') && q.get('intro') !== '0'
   })
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const isSmall = useMediaQuery('(max-width: 767px)')
+
+  useEffect(() => {
+    const name = materialRegistry.materials.find((material) => material.id === selectedMaterialId)?.name
+    document.title = workspace === 'materials' ? `${name ?? 'Materials'} | GMIS` : MAP_TITLE
+  }, [workspace, selectedMaterialId])
 
   useEffect(() => {
     let cancelled = false
@@ -105,13 +120,17 @@ export function AppShell() {
     if (state.status !== 'ready') return
     const params = filtersToSearchParams(filters)
     if (lens !== 'mined') params.set('lens', lens)
+    if (workspace === 'materials') {
+      params.set('workspace', 'materials')
+      params.set('material', selectedMaterialId)
+    }
     const query = params.toString()
     window.history.replaceState(
       null,
       '',
       window.location.pathname + (query ? '?' + query : '') + window.location.hash,
     )
-  }, [filters, lens, state.status])
+  }, [filters, lens, workspace, selectedMaterialId, state.status])
 
   const dataset = state.status === 'ready' ? state.dataset : null
 
@@ -288,17 +307,33 @@ export function AppShell() {
   const data = state.dataset
   const v = view!
   const flowsMineralName = chokepoint?.mineralName ?? 'Critical minerals'
+  const mapCoverage: Record<string, MapCoverage> = {}
+  const activeIds = new Set(data.activeMinerals.map((mineral) => mineral.id))
+  for (const material of materialRegistry.materials) {
+    const flows = activeIds.has(material.id)
+      ? data.flows.filter((flow) => flow.mineral_id === material.id)
+      : []
+    mapCoverage[material.id] = {
+      flowCount: flows.length,
+      siteCount: activeIds.has(material.id)
+        ? data.facilities.filter((site) => site.properties.mineral_ids.includes(material.id)).length
+        : 0,
+      latestTradeYear: flows.length ? Math.max(...flows.map((flow) => flow.year)) : null,
+    }
+  }
 
   return (
     <div className="flex h-full flex-col">
       <a
-        href="#map"
+        href={workspace === 'map' ? '#map' : '#materials'}
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-30 focus:border focus:border-accent focus:bg-surface focus:px-2 focus:py-1 focus:text-xs focus:text-ink"
       >
-        Skip to the map
+        Skip to {workspace === 'map' ? 'the map' : 'materials'}
       </a>
 
       <TopBar
+        workspace={workspace}
+        onChangeWorkspace={setWorkspace}
         minerals={data.activeMinerals}
         selectedMineralIds={filters.mineralIds}
         onToggleMineral={onToggleMineral}
@@ -308,6 +343,18 @@ export function AppShell() {
         compact={isSmall}
       />
 
+      {workspace === 'materials' ? (
+        <MaterialWorkspace
+          selectedId={selectedMaterialId}
+          onSelect={setSelectedMaterialId}
+          onOpenMap={() => {
+            setFilters((current) => ({ ...current, country: 'THA' }))
+            setLens('trade')
+            setWorkspace('map')
+          }}
+          mapCoverage={mapCoverage}
+        />
+      ) : (
       <main id="map" tabIndex={-1} className="stage relative min-h-0 min-w-0 flex-1 overflow-hidden">
         <h2 className="sr-only">{flowsMineralName} supply chain map</h2>
         <ExplorerView
@@ -334,8 +381,9 @@ export function AppShell() {
           onClosePanel={onClosePanel}
         />
       </main>
+      )}
 
-      {!isSmall && <StatusBar meta={data.meta} onOpenAbout={openAbout} />}
+      {!isSmall && workspace === 'map' && <StatusBar meta={data.meta} onOpenAbout={openAbout} />}
       <AboutDialog open={aboutOpen} onClose={closeAbout} meta={data.meta} />
     </div>
   )
