@@ -207,9 +207,9 @@ reviewed refresh PRs.
 
 [`refresh-data.yml`](.github/workflows/refresh-data.yml) runs on the 3rd of each month and on
 demand. It runs the pipeline, validates the output with the app's own test suite, and opens a pull
-request if `public/data/` changed. It cannot fetch trade flows (TiCM has no API and its extracts are
-no longer in the repo), so it fails rather than replace real flows with seed ones; the monthly trade
-refresh runs locally or via an agent — see [`etl/AUTOMATION.md`](etl/AUTOMATION.md). Never a push to `main` — a silent auto-commit of a bad extract is
+request if `public/data/` changed. It cannot download new trade data, because TiCM has no API, so it
+rebuilds the trade flows from the TiCM extracts committed in the repo. If those are ever missing, it
+fails rather than replace real flows with seed ones. Never a push to `main` — a silent auto-commit of a bad extract is
 the failure worth designing against.
 
 ### Manual steps
@@ -221,27 +221,29 @@ These cannot be done from code and are yours to do in the browser.
 2. **Repo settings → Pages → Custom domain: `mineralflows.com`**, then tick **Enforce HTTPS** once
    the certificate is issued (up to an hour after DNS resolves).
 3. **Add the DNS records below** at your registrar, before step 2.
-4. **Refresh trade data monthly** — the raw TiCM extracts were removed from the repo on
-   21 October 2026 (below), so this is a local or agent-run step. See
-   [`etl/AUTOMATION.md`](etl/AUTOMATION.md).
+4. **Download new trade data** from critmin.org when a newer extract is published. The monthly
+   Action reuses the 2024 extracts already in the repo and cannot fetch new ones. See
+   [`etl/AUTOMATION.md`](etl/AUTOMATION.md) for the download steps.
 
-#### The raw TiCM extracts: removed from the repo
+#### The raw TiCM extracts: still in the repo
 
-`etl/raw/manual/adb-wto-ticm/` held 24 MB of raw bilateral trade CSVs, about 130,000 rows straight
-out of critmin.org. They were committed while the app ran on seed data so the monthly refresh could
-produce real flows unattended. Real data has since shipped, and the ADB-WTO terms require third-party
-data (most of TiCM originates with UN Comtrade) to keep to that provider's limits, which restrict
-mirroring the database wholesale. A public repo holding 130,000 unmodified rows looks more like
-mirroring than reuse, so the directory is now untracked and gitignored. The files are still on the
-maintainer's disk; they remain in git history, and rewriting history (`git filter-repo` or a fresh
-repo) is only worth doing if a publisher objects.
+`etl/raw/manual/adb-wto-ticm/` holds five raw bilateral trade CSVs, about 25 MB and 136,000 rows,
+straight out of critmin.org. An earlier version of this README said they were removed on 21 October
+2026. They were not: that change added the directory to `.gitignore`, which has no effect on files
+git already tracks.
 
-**Unaffected:** the derived `flows.json` the app loads — aggregated across HS codes, capped by value,
-and credited. That is a published finding, which every party here permits.
+They are staying for now, but it is an open question. The ADB-WTO terms require third-party data
+(most of TiCM originates with UN Comtrade) to keep to that provider's limits, which restrict mirroring
+the database wholesale, and a public repo holding this many unmodified rows looks more like mirroring
+than reuse.
 
-**The cost:** the pipeline reports a skip and falls back to seed flows when the extracts are absent
-(tested), so refreshing trade data is now a local download plus a PR, not something the Action can do
-alone. `refresh-data.yml` refuses to open a PR whose output fell back to seed data.
+**If they are removed:** use `git rm -r --cached etl/raw/manual/adb-wto-ticm/`, which keeps the local
+copies. They would remain in git history. The pipeline would then fall back to seed flows on a bare
+runner, `refresh-data.yml` would refuse to open a PR from that output, and refreshing trade data would
+become a local run plus a PR.
+
+**Unaffected either way:** the derived `flows.json` the app loads, which is aggregated across HS codes,
+capped by value, and credited.
 
 There is deliberately no `public/CNAME`. When Pages publishes from Actions rather than from a
 branch it ignores `CNAME` in the artifact — the custom domain lives in repo settings, which is what

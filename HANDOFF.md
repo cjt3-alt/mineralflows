@@ -292,9 +292,10 @@ redesign live. CJ liked where it landed and had not yet asked for either.
   `_extract_production_table`, `contract.py` `validate_production`, wired through `pipeline.py`.
   Tests pin the finding's shape, not exact figures.
 - **CI** now runs `--offline --no-manual --dry-run` instead of comparing to `public/data` (which is
-  a full run and can never match the fallback). The raw TiCM CSVs are untracked and gitignored;
-  they stay on CJ's disk. The monthly Action cannot refresh trade flows without them, and
-  `refresh-data.yml` fails rather than open a PR that replaces real flows with seed ones. See
+  a full run and can never match the fallback). The raw TiCM CSVs are gitignored but were never
+  untracked, so all five are still in the repo (checked 27 December 2026); CJ is leaving them for
+  now. The monthly Action rebuilds trade flows from them. If they are removed, `refresh-data.yml`
+  fails rather than open a PR that replaces real flows with seed ones. See
   `etl/AUTOMATION.md` for the local or agent-run monthly loop.
 - **Design system, written down in `DESIGN.md`** (read it before touching visuals; it has a
   does-it-look-vibecoded checklist). Palette: warm graphite, verdigris ore `#35a395`, gold heat,
@@ -968,7 +969,7 @@ the one that most changes what the app can say.
 
 ### 3. Take the raw TiCM extracts out of the repo — once real data is shipping
 
-Deferred deliberately, with the full reasoning in the README under "Before this runs on real data".
+Deferred deliberately, with the reasoning in the README under "The raw TiCM extracts: still in the repo".
 Short version: ADB-WTO permit non-commercial reuse with attribution, which we do. But TiCM is a
 middleman for UN Comtrade data, and its terms pass Comtrade's bulk-redistribution limits through to
 us. 24 MB of raw bilateral rows in a public repo looks more like mirroring than using. The derived
