@@ -140,10 +140,10 @@ extracts of that data to keep to those providers' own limits; Comtrade restricts
 redistribution. The derived `flows.json` is comfortably clear of that — it is aggregated across HS
 codes, capped, and credited. The 24 MB of raw bilateral rows committed here is the part that is not.
 
-**These files are not committed.** They were removed from version control on 21 October 2026 and the
-directory is gitignored: keep them on disk locally to refresh, but only the derived `public/data/` is
-published. The pipeline already handles the source being absent, so nothing breaks; trade refreshes
-are a local download plus a PR. See [`AUTOMATION.md`](AUTOMATION.md) for the monthly loop and how to
+**These files are still committed, for now.** The directory was gitignored on 21 October 2026, but
+that does not untrack files already in git. New extracts dropped there are ignored, so a refresh with
+newer trade data is a local download plus a PR containing only `public/data/`. If the committed files
+are removed later, the pipeline falls back to seed flows on a bare runner. See [`AUTOMATION.md`](AUTOMATION.md) for the monthly loop and how to
 hand it to an agent.
 
 The ICMM and IEA workbooks are CC BY 4.0 and carry no such restriction.

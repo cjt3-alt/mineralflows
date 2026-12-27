@@ -7,19 +7,20 @@ work, while keeping a human review step before anything ships.
 
 [`refresh-data.yml`](../.github/workflows/refresh-data.yml) already refreshes everything that can be
 fetched by a machine on a runner: the World Bank country API and Pink Sheet, plus the committed ICMM
-and IEA workbooks. It cannot refresh **trade flows**, for two reasons:
+and IEA workbooks. It cannot bring in **new trade data**, for two reasons:
 
 1. **ADB-WTO TiCM has no API.** critmin.org serves extracts through a query form, so someone (or
    something) has to run the query and download the CSVs.
-2. **The CSVs are no longer in the repo.** The raw extracts (about 130,000 rows of third-party UN
-   Comtrade data) were removed from version control and are gitignored
-   (`etl/raw/manual/adb-wto-ticm/`). Only the derived, aggregated, credited `public/data/flows.json`
-   is published. Do not re-commit them to make automation easier.
+2. **The CSVs in the repo are fixed at 2024.** The raw extracts (about 136,000 rows, mostly
+   third-party UN Comtrade data) are still tracked in `etl/raw/manual/adb-wto-ticm/`. The directory is
+   gitignored, so new extracts are not picked up by git. Do not force-add them to make automation
+   easier: whether the existing ones should stay is an open question (see the main README).
 
-On a bare runner the pipeline therefore falls back to seed flows. The refresh workflow has a guard
-that **fails the run** rather than open a PR that replaces real flows with seed ones.
+On a bare runner the pipeline therefore rebuilds the same 2024 flows. If the extracts are removed, it
+falls back to seed flows, and the refresh workflow has a guard that **fails the run** rather than open
+a PR that replaces real flows with seed ones.
 
-So the monthly trade refresh runs **locally (or on an agent's machine)**, where the extracts can sit
+So a refresh with new trade data runs **locally (or on an agent's machine)**, where the extracts can sit
 on disk, and publishes only a pull request containing `public/data/`.
 
 ## The monthly loop
